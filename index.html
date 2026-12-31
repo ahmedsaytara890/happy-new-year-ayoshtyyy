@@ -26,7 +26,7 @@ body{
   background:radial-gradient(60% 60% at 30% 40%, rgba(74,120,255,.28), transparent 70%),
              radial-gradient(50% 50% at 72% 30%, rgba(150,90,255,.18), transparent 70%);
   filter:blur(30px);}
-.moon{position:absolute;width:68px;height:68px;border-radius:50%;left:26px;top:86px;opacity:.85;
+.moon{position:absolute;width:68px;height:68px;border-radius:50%;left:26px;top:86px;opacity:.85;transition:opacity .5s ease;
   background:radial-gradient(circle at 38% 34%, #fffdf5, #e8e2cf 62%, #cfc7ad 100%);
   box-shadow:0 0 60px 18px rgba(220,230,255,.18), 0 0 140px 50px rgba(140,170,255,.12);}
 .moon:after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;left:18px;top:22px;
@@ -162,7 +162,9 @@ body{
 /* header band on the grid page: a soft dark scrim over the moon and sky, with room above and below the title */
 .grid-head{position:relative;z-index:3;margin:0 -14px 20px;
   padding:calc(80px + env(safe-area-inset-top)) 18px 30px;text-align:center;
-  background:linear-gradient(180deg, rgba(4,7,15,.97) 0%, rgba(4,7,15,.94) 62%, rgba(4,7,15,0) 100%)}
+  background:linear-gradient(180deg, rgba(4,7,15,.97) 0%, rgba(4,7,15,.95) 70%, rgba(4,7,15,0) 100%)}
+/* on the grid page the moon would sit beside the title: keep it as a faint glow only */
+body.grid .moon{opacity:.22}
 .grid-title{font-size:clamp(23px,7vw,30px);line-height:1.45;text-align:center;animation:rise .8s ease both}
 /* the whole grid, ring included, fits on one screen: no fade, no scrollbar */
 #s3 .emoji-scroll{mask-image:none;-webkit-mask-image:none;padding-bottom:0}
@@ -584,6 +586,7 @@ function resetScroll() {
 }
 function showScene(id) {
   $$('.scene').forEach(s => s.classList.toggle('on', s.id === id));
+  document.body.classList.toggle('grid', id === 's3');
   resetScroll();
 }
 
